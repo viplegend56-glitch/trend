@@ -1,3 +1,19 @@
 {
-  "api": "https://trend-green-seven.vercel.app"
+  "api": "https://trend-green-seven.vercel.app",
+  "cfg": {
+    "treasury": "2voewfNX7ymtXst6GY1pvB2T4CVsBss4nQDsSrRP9fwx",
+    "reachCoin": null,
+    "reachInfo": null,
+    "x": null,
+    "launchEnabled": true,
+    "adShare": {
+      "min": 100,
+      "max": 100,
+      "step": 5,
+      "default": 100
+    },
+    "tipSol": 0.003,
+    "hidden": [],
+    "coins": []
+  }
 }
