@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin | TREND</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* TREND admin, on Vercel: log in with ADMIN_PASSWORD, then set the treasury, launches, TREND's own coin and Explore.
+   Everything is saved through /api/admin; no key or token is ever kept in this page. */
+@font-face{font-family:"DM Sans";src:url(dmsans.woff) format("woff");font-weight:100 1000;font-display:swap}
+:root{--mist:#1f1142;--mist-2:#2f1a62;--line:#402876;--ink:#fff;--ink-2:#ccbeef;--ink-3:#9b8ac7;--blue:#a079ff;--blue-2:#b192ff;--volt:#9d7bff;--up:#3ddc97;--down:#ff6b81;
+  --f:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;background:#09031a;color:var(--ink);font:400 16px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.top{display:flex;align-items:center;gap:12px;max-width:780px;margin:0 auto;padding:22px max(4vw,16px) 0}
+.mark{display:inline-flex;align-items:center;gap:9px;font:600 22px/1 var(--f);letter-spacing:-.01em;text-decoration:none}
+.mark img{display:block;width:30px;height:30px;border-radius:7px;box-shadow:0 0 0 1.5px rgba(255,255,255,.16)}
+.tag{padding:5px 12px;border-radius:99px;background:var(--mist);font-weight:700;font-size:14px;color:var(--ink-2)}
+.top .site{margin-left:auto;font-weight:700;font-size:15px}
+main{max-width:780px;margin:0 auto;padding:clamp(28px,5vw,52px) max(4vw,16px) 80px;display:grid;gap:18px}
+h1{margin:0;font-size:clamp(44px,7vw,68px);font-weight:600;letter-spacing:-.02em;line-height:.95}
+h2{margin:0 0 14px;font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.05}
+.lede{margin:-2px 0 6px;color:var(--ink-2);font-size:18px}
+.card{padding:clamp(20px,3vw,30px);border-radius:26px;background:var(--mist)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld>span{font-weight:700;font-size:14.5px}
+input[type=text],input[type=password],input:not([type]){width:100%;min-height:50px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.06);border:0;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line)}
+input::placeholder{color:var(--ink-3)}
+input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--mist-2);color:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font:700 16px/1 var(--f);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.btn-hi{background:var(--volt);color:#150b30;box-shadow:none}
+.btn-hi:hover{background:#6d45f0;box-shadow:none}
+.btn-big{width:100%;min-height:56px;font-size:18px}
+.btn-sm{min-height:40px;padding:0 16px;font-size:14px}
+.btn:disabled{opacity:.55;cursor:wait}
+.chk{display:flex;align-items:center;gap:10px;margin:2px 0 16px;font-weight:700;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--blue)}
+.fine{font-size:14px;color:var(--ink-3);margin:12px 0 0}
+.note{margin:10px 0 0;font-weight:700;font-size:15px}
+.note:empty{display:none}
+.note.bad{color:var(--down)}
+.note.ok{color:var(--up)}
+.conn{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.conn p{margin:0}
+.conn h2{margin:0}
+.card>.conn{margin-bottom:14px}
+.pvw{display:flex;align-items:center;gap:16px;margin:16px 0 0;padding:14px;border-radius:18px;background:var(--mist-2)}
+.pvw-art{flex:none;width:72px;height:72px;border-radius:18px;overflow:hidden;background:var(--mist-2);display:grid;place-items:center;font-weight:600;color:var(--ink-3)}
+.pvw-art img{width:100%;height:100%;object-fit:cover}
+.pvw-t{display:grid;gap:3px}
+.pvw-t b{font-size:21px;line-height:1.1}
+.pvw-t span{font-weight:600;color:var(--blue)}
+.pvw-t code{font-size:13px;color:var(--ink-3);overflow-wrap:anywhere}
+.pvw .mc{color:var(--up);font-weight:600}
+.soft{color:var(--ink-3)!important;font-weight:600!important}
+.list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.list li{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:16px;background:var(--mist-2)}
+.list .art{flex:none;width:44px;height:44px;border-radius:12px;overflow:hidden;background:var(--mist-2)}
+.list .art img{width:100%;height:100%;object-fit:cover}
+.list .t{flex:1;display:grid;gap:2px}
+.list .t b{font-size:16px}
+.list .t span{font-size:13px;color:var(--ink-3);overflow-wrap:anywhere}
+.list .t i{font-style:normal;font-weight:600;color:var(--blue)}
+.list em{font-style:normal;font-size:12px;font-weight:700;color:var(--ink-2);margin-left:6px;padding:2px 8px;border-radius:99px;background:var(--mist);white-space:nowrap}
+.list .btn.arm{color:var(--down);box-shadow:inset 0 0 0 1.5px var(--down)}
+.list li.dim>:not(button){opacity:.5}
+.empty{color:var(--ink-3)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checks li{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--mist-2)}
+.checks b{flex:none;width:78px;font-size:13px;font-weight:600;padding:5px 0;border-radius:99px;text-align:center}
+.checks li.ok b{background:rgba(61,220,151,.16);color:var(--up)}
+.checks li.bad b{background:rgba(255,107,129,.16);color:var(--down)}
+.checks span{display:grid;gap:3px;font-weight:700;padding-top:3px}
+.checks small{font-weight:500;color:var(--ink-2);font-size:14px}
+.row4{border:0;padding:0;margin:0 0 4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.row4 legend{font-weight:700;font-size:14.5px;margin-bottom:8px;padding:0}
+input[inputmode]{width:100%;min-height:50px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.06);border:0;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line)}
+input[inputmode]:focus{outline:none;box-shadow:inset 0 0 0 2px var(--blue)}
+.narrow{max-width:260px}
+.tight{margin:-6px 0 16px}
+.inline{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.inline .grow{flex:1;margin-bottom:0;min-width:min(100%,240px)}
+#panel{display:grid;gap:18px}
+#setup-t+.btn{flex:none}
+@media (max-width:560px){.two{grid-template-columns:1fr}.row4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top"><span class="mark"><img src="favicon.svg" alt="" width="30" height="30">TREND</span><span class="tag">Admin</span><a class="site" id="site-l" href="/" hidden>Open the site</a></header>
+<main>
+  <h1>Admin</h1>
+  <p class="lede" id="lede">Log in to run TREND: the treasury, launches, TREND’s own coin and what shows on Explore.</p>
+
+  <section class="card" id="login" aria-labelledby="login-t" hidden>
+    <h2 id="login-t">Log in</h2>
+    <form id="login-f">
+      <label class="fld"><span>Password</span><input type="password" id="pw" autocomplete="current-password" required></label>
+      <button class="btn btn-hi btn-big" type="submit" id="login-b">Log in</button>
+      <p class="note" id="login-n" role="status"></p>
+      <p class="fine">The password is ADMIN_PASSWORD in your Vercel project’s environment variables.</p>
+    </form>
+  </section>
+
+  <div id="panel" hidden>
+    <section class="card" aria-labelledby="setup-t">
+      <div class="conn"><h2 id="setup-t">Setup</h2><button type="button" class="btn btn-sm" id="out">Log out</button></div>
+      <ul class="checks" id="checks"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="launch-t">
+      <h2 id="launch-t">Launches</h2>
+      <form id="launch-f">
+        <label class="fld"><span>Treasury wallet</span><input id="treasury" autocomplete="off" spellcheck="false" placeholder="The Solana wallet that gets every coin’s ad share"></label>
+        <p class="fine tight">Every coin launched on the site shares this cut of its creator fees with this wallet, through pump.fun fee sharing. Claim it on pump.fun with this wallet.</p>
+        <label class="chk"><input type="checkbox" id="on"> Launches on</label>
+        <fieldset class="row4">
+          <legend>Ad share of creator fees, in %</legend>
+          <label class="fld"><span>Lowest</span><input id="s-min" inputmode="numeric"></label>
+          <label class="fld"><span>Highest</span><input id="s-max" inputmode="numeric"></label>
+          <label class="fld"><span>Step</span><input id="s-step" inputmode="numeric"></label>
+          <label class="fld"><span>Starts at</span><input id="s-def" inputmode="numeric"></label>
+        </fieldset>
+        <label class="fld narrow"><span>Jito tip per launch (SOL)</span><input id="tip" inputmode="decimal"></label>
+        <p class="fine tight">The creator pays it. It sends the launch and its fee split as one bundle, so a coin never goes live without the split.</p>
+        <button class="btn btn-hi" type="submit" id="save-b">Save</button>
+        <p class="note" id="launch-n" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="coin-t">
+      <h2 id="coin-t">TREND’s coin</h2>
+      <p class="fine tight">When the coin is live, paste its contract address. It shows first on Explore with its market cap, updated live.</p>
+      <form id="coin-f" class="inline">
+        <label class="fld grow"><span>Contract address</span><input id="reach-ca" autocomplete="off" spellcheck="false" placeholder="Paste the CA"></label>
+        <button class="btn btn-hi" type="submit" id="coin-b">Save</button>
+        <button class="btn" type="button" id="coin-x">Clear</button>
+      </form>
+      <div class="pvw" id="coin-pvw" hidden></div>
+      <p class="note" id="coin-n" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="x-t">
+      <h2 id="x-t">TREND on X</h2>
+      <p class="fine tight">Paste TREND’s X profile. The site then shows an X link in its top bar and footer.</p>
+      <form id="x-f" class="inline">
+        <label class="fld grow"><span>X profile</span><input id="x-url" autocomplete="off" spellcheck="false" placeholder="https://x.com/name"></label>
+        <button class="btn btn-hi" type="submit" id="x-b">Save</button>
+        <button class="btn" type="button" id="x-x">Clear</button>
+      </form>
+      <p class="note" id="x-n" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="ex-t">
+      <h2 id="ex-t">Explore</h2>
+      <p class="fine tight">Coins launched on the site show up here by themselves. Hide takes one off Explore. You can also add a coin that launched somewhere else.</p>
+      <form id="add-f" class="inline">
+        <label class="fld grow"><span>Add a coin by contract address</span><input id="add-ca" autocomplete="off" spellcheck="false" placeholder="Paste the CA"></label>
+        <button class="btn" type="submit" id="add-b">Add</button>
+      </form>
+      <div class="two" id="add-more" hidden>
+        <label class="fld"><span>Name</span><input id="add-name" maxlength="32"></label>
+        <label class="fld"><span>Ticker</span><input id="add-tk" maxlength="10"></label>
+      </div>
+      <p class="note" id="add-n" role="status"></p>
+      <ul class="list" id="coins"></ul>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B58=/^[1-9A-HJ-NP-Za-km-z]{32,44}$/,isAddr=s=>B58.test(String(s||'').trim());
+let ST=null;
+async function api(a,body){
+  const opt=body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)};
+  let r;try{r=await fetch('/api/admin?a='+a,{credentials:'same-origin',...opt})}catch{throw new Error('Couldn’t reach the server. Check your connection.')}
+  let j={};try{j=await r.json()}catch{}
+  if(r.status===401&&a!=='login'){show(false);throw new Error('Log in first.')}
+  if(!r.ok||j.error)throw new Error(j.error||(r.status===404?'The admin API isn’t deployed here. This page works on the Vercel site.':`The server answered with an error (${r.status}).`));
+  return j;
+}
+const note=(id,t,kind)=>{const n=$(id);n.textContent=t||'';n.className='note'+(kind?' '+kind:'')};
+function busy(b,on,label){b.disabled=on;if(label)b.textContent=label}
+function show(logged){$('#login').hidden=logged;$('#panel').hidden=!logged;$('#lede').hidden=logged;if(!logged)$('#pw').focus()}
+
+function render(){
+  const c=ST.cfg,e=ST.env;
+  const sl=$('#site-l');if(typeof ST.site==='string'&&/^https?:\/\//.test(ST.site)){sl.href=ST.site;sl.hidden=false}else sl.hidden=true;
+  const row=(ok,t,fix)=>`<li class="${ok?'ok':'bad'}"><b>${ok?'Done':'Missing'}</b><span>${t}${ok?'':`<small>${fix}</small>`}</span></li>`;
+  $('#checks').innerHTML=[
+    row(e.storage,e.storageKind==='upstash'?'Storage (Upstash)':'Storage (your GitHub repo'+(e.repo?', '+esc(e.repo):'')+')',e.githubToken?'GITHUB_TOKEN is set, but the repo isn’t known. Add GITHUB_REPO in Vercel, like yourname/reach, then redeploy.':'Add GITHUB_TOKEN in Vercel: a GitHub token with Contents: Read and write on this repo. Then redeploy.'),
+    row(e.rpc,'Solana RPC','Add RPC_URL in Vercel: your Helius mainnet link with its API key.'),
+    row(e.pinata,'Image uploads (Pinata)','Add PINATA_JWT in Vercel: a Pinata API key’s JWT.'),
+    row(!!c.treasury,'Treasury wallet','Set it below.'),
+    row(ST.launchReady,'Launches open on the site',c.launchEnabled?'Finish the items above.':'Tick Launches on below and save.')
+  ].join('');
+  $('#treasury').value=c.treasury||'';$('#on').checked=c.launchEnabled;
+  $('#s-min').value=c.adShare.min;$('#s-max').value=c.adShare.max;$('#s-step').value=c.adShare.step;$('#s-def').value=c.adShare.default;$('#tip').value=c.tipSol;
+  $('#reach-ca').value=c.reachCoin||'';$('#coin-x').hidden=!c.reachCoin;
+  $('#x-url').value=c.x||'';$('#x-x').hidden=!c.x;
+  if(c.reachCoin)preview(c.reachCoin);else $('#coin-pvw').hidden=true;
+  const hid=new Set(c.hidden);
+  const rows=[...c.coins.map(x=>({...x,added:true})),...ST.launched];
+  $('#coins').innerHTML=rows.length?rows.map(x=>`<li class="${hid.has(x.mint)?'dim':''}"><span class="art">${x.image?pic(x.image):''}</span><span class="t"><b>${esc(x.name)} <i>$${esc(x.ticker)}</i>${x.added?'<em>Added here</em>':'<em>Launched on TREND</em>'}${hid.has(x.mint)?'<em>Hidden</em>':''}</b><span>${esc(x.mint)}${x.adShare!=null?`, ${x.adShare}% to ads`:''}</span></span>${hid.has(x.mint)?`<button type="button" class="btn btn-sm" data-op="show" data-m="${esc(x.mint)}">Show again</button>`:`<button type="button" class="btn btn-sm" data-op="hide" data-m="${esc(x.mint)}">Hide</button>`}${x.added?`<button type="button" class="btn btn-sm" data-op="remove" data-m="${esc(x.mint)}">Remove</button>`:''}</li>`).join(''):'<li class="empty">No coins yet. Launched coins appear here by themselves.</li>';
+}
+async function load(){
+  try{ST=await api('state');show(true);render()}
+  catch(e){if(!$('#panel').hidden)note('#launch-n',e.message,'bad');else if(!/Log in/.test(e.message))note('#login-n',e.message,'bad');show(false)}
+}
+/* a coin's picture: its ipfs.io address answers browsers with a bot check, so other IPFS gateways are tried in turn */
+const GW=['https://gateway.pinata.cloud/ipfs/','https://ipfs.filebase.io/ipfs/','https://4everland.io/ipfs/'];
+const pic=u=>{const m=/\/ipfs\/([A-Za-z0-9]{20,120})(?:[/?#]|$)/.exec(u),l=m?GW.map(g=>g+m[1]):[u];return `<img src="${esc(l[0])}" alt="" loading="lazy" data-next="${esc(l.slice(1).join(' '))}">`};
+document.addEventListener('error',e=>{const im=e.target;if(!im||im.tagName!=='IMG')return;const l=(im.dataset.next||'').split(' ').filter(Boolean);if(l.length){im.dataset.next=l.slice(1).join(' ');im.src=l[0]}else if('next' in im.dataset)im.remove()},true);
+async function preview(mint){
+  const p=$('#coin-pvw');p.hidden=false;p.innerHTML='<span class="pvw-t"><span class="soft">Looking it up…</span></span>';
+  try{const {found:f}=await api('find&mint='+encodeURIComponent(mint));
+    p.innerHTML=f?`<span class="pvw-art">${f.image?pic(f.image):'$'}</span><span class="pvw-t"><b>${esc(f.name)}</b><span>$${esc(f.ticker)}</span><code>${esc(mint)}</code>${f.marketCap!=null?`<span class="mc">Market cap $${Number(f.marketCap).toLocaleString('en-US',{maximumFractionDigits:0})}</span>`:`<span class="soft">Found from the address. Its market cap fills in once DexScreener lists it.</span>`}</span>`:`<span class="pvw-t"><b>Couldn’t read its name yet</b><code>${esc(mint)}</code><span class="soft">Check the address. If it’s right, the coin still shows on Explore and its name fills in by itself.</span></span>`;
+  }catch(e){p.innerHTML=`<span class="pvw-t"><span class="soft">${esc(e.message)}</span></span>`}
+}
+
+$('#login-f').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('#login-b');busy(b,true,'Logging in…');note('#login-n','');
+  try{await api('login',{password:$('#pw').value});$('#pw').value='';await load()}catch(err){note('#login-n',err.message,'bad')}finally{busy(b,false,'Log in')}
+});
+$('#out').addEventListener('click',async()=>{try{await api('logout',{})}catch{}ST=null;show(false)});
+$('#launch-f').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('#save-b');busy(b,true,'Saving…');note('#launch-n','');
+  const t=$('#treasury').value.trim();
+  if(t&&!isAddr(t)){note('#launch-n','That treasury wallet isn’t a Solana address.','bad');busy(b,false,'Save');$('#treasury').focus();return}
+  try{
+    const r=await api('save',{treasury:t||null,launchEnabled:$('#on').checked,adShare:{min:$('#s-min').value,max:$('#s-max').value,step:$('#s-step').value,default:$('#s-def').value},tipSol:$('#tip').value});
+    ST.cfg=r.cfg;ST.launchReady=r.launchReady;render();note('#launch-n',r.launchReady?'Saved. Launches are open on the site.':'Saved.','ok');
+  }catch(err){note('#launch-n',err.message,'bad')}finally{busy(b,false,'Save')}
+});
+$('#coin-f').addEventListener('submit',async e=>{
+  e.preventDefault();const ca=$('#reach-ca').value.trim(),b=$('#coin-b');
+  if(!isAddr(ca)){note('#coin-n','Paste a Solana contract address.','bad');$('#reach-ca').focus();return}
+  busy(b,true,'Saving…');note('#coin-n','');
+  try{const r=await api('save',{reachCoin:ca});ST.cfg=r.cfg;render();note('#coin-n','Saved. It’s first on Explore now.','ok')}catch(err){note('#coin-n',err.message,'bad')}finally{busy(b,false,'Save')}
+});
+$('#coin-x').addEventListener('click',async()=>{
+  try{const r=await api('save',{reachCoin:null});ST.cfg=r.cfg;render();note('#coin-n','Cleared.','ok')}catch(err){note('#coin-n',err.message,'bad')}
+});
+$('#x-f').addEventListener('submit',async e=>{
+  e.preventDefault();const v=$('#x-url').value.trim(),b=$('#x-b');
+  if(!v){note('#x-n','Paste the X profile link or the @name.','bad');$('#x-url').focus();return}
+  busy(b,true,'Saving…');note('#x-n','');
+  try{const r=await api('save',{x:v});ST.cfg=r.cfg;render();note('#x-n','Saved. The X link is on the site now.','ok')}catch(err){note('#x-n',err.message,'bad')}finally{busy(b,false,'Save')}
+});
+$('#x-x').addEventListener('click',async()=>{
+  try{const r=await api('save',{x:null});ST.cfg=r.cfg;render();note('#x-n','Cleared. The X link is off the site.','ok')}catch(err){note('#x-n',err.message,'bad')}
+});
+$('#add-f').addEventListener('submit',async e=>{
+  e.preventDefault();const ca=$('#add-ca').value.trim(),b=$('#add-b');
+  if(!isAddr(ca)){note('#add-n','Paste a Solana contract address.','bad');$('#add-ca').focus();return}
+  busy(b,true,'Adding…');note('#add-n','');
+  try{
+    const r=await api('coin',{op:'add',mint:ca,name:$('#add-name').value.trim()||undefined,ticker:$('#add-tk').value.trim()||undefined});
+    ST.cfg=r.cfg;render();$('#add-ca').value='';$('#add-name').value='';$('#add-tk').value='';$('#add-more').hidden=true;note('#add-n','Added to Explore.','ok');
+  }catch(err){note('#add-n',err.message,'bad');if(/name and ticker/.test(err.message)){$('#add-more').hidden=false;$('#add-name').focus()}}
+  finally{busy(b,false,'Add')}
+});
+$('#coins').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-op]');if(!b)return;
+  if(b.dataset.op==='remove'&&!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Remove for good?';return}
+  b.disabled=true;
+  try{const r=await api('coin',{op:b.dataset.op,mint:b.dataset.m});ST.cfg=r.cfg;render();note('#add-n',b.dataset.op==='hide'?'Hidden from Explore.':b.dataset.op==='show'?'Back on Explore.':'Removed.','ok')}
+  catch(err){note('#add-n',err.message,'bad');b.disabled=false}
+});
+load();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "reach",
+  "private": true,
+  "description": "REACH: the site and its API (the api folder) on Vercel. No packages to install.",
+  "engines": {
+    "node": "22.x"
+  }
+}

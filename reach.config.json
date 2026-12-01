@@ -1,0 +1,77 @@
+{
+  "brand": {
+    "x": null,
+    "telegram": null
+  },
+  "wording": {
+    "platformsHeading": null,
+    "platformsLine": null
+  },
+  "platforms": [
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "logo": null
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "logo": null
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "logo": null
+    },
+    {
+      "id": "x",
+      "name": "X",
+      "logo": null
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "logo": null
+    },
+    {
+      "id": "snapchat",
+      "name": "Snapchat",
+      "logo": null
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "logo": null
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "logo": null
+    }
+  ],
+  "launch": {
+    "enabled": false,
+    "url": null,
+    "adShare": {
+      "min": 100,
+      "max": 100,
+      "step": 5,
+      "default": 100
+    }
+  },
+  "fees": {
+    "curveCreatorFeePct": 0.3,
+    "reachCutPct": null,
+    "adsWallet": null
+  },
+  "automation": {
+    "launch": false,
+    "fees": false,
+    "creative": false,
+    "placement": false,
+    "links": false
+  },
+  "coins": [],
+  "ads": [],
+  "hidden": []
+}
